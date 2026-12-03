@@ -54,7 +54,7 @@ class PaymentRead(BaseModel):
                     "id", "currency", "description", "customer_name", "customer_email",
                     "status", "external_id", "pix_code", "error_message", "created_at", "updated_at",
                 )
-            } | {"amount": Decimal(value.amount_cents) / Decimal(100)}
+            } | {"amount": (Decimal(value.amount_cents) / Decimal(100)).quantize(Decimal("0.01"))}
         return value
 
 
