@@ -53,6 +53,20 @@ def test_create_payment_returns_201(api_client):
     assert response.json()["pix_code"] == "pix-api"
 
 
+def test_create_payment_rejects_status_simulation_when_disabled(db_engine, db_session):
+    app = create_app(db_engine, Settings(allow_status_simulation=False))
+
+    def override_db():
+        yield db_session
+
+    app.dependency_overrides[get_db] = override_db
+    with TestClient(app) as client:
+        set_gateway(app, ApiGateway())
+        response = client.post("/payments", json={"amount": 10, "simulate_status": "approved"})
+
+    assert response.status_code == 422
+
+
 @pytest.mark.parametrize(
     "body",
     [

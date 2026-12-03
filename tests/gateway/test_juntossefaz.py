@@ -5,6 +5,8 @@ import pytest
 from pydantic import SecretStr
 
 from app.core.exceptions import GatewayError, GatewayTimeoutError
+from app.core.config import Settings
+from app.gateway.factory import create_gateway
 from app.gateway.juntossefaz import JuntosSeFazGateway
 
 BASE_URL = "https://sandbox.example/gateway/api/v1"
@@ -52,6 +54,29 @@ def test_create_charge_omits_optional_fields_when_none():
         return httpx.Response(201, json={"id": "ext-1", "status": "pending"})
 
     make_gateway(handler).create_pix_charge(39.9, "local-id")
+
+
+def test_cancel_charge_posts_to_provider_cancel_endpoint():
+    def handler(request):
+        assert request.method == "POST"
+        assert str(request.url) == f"{BASE_URL}/pix/external-1/cancel"
+        return httpx.Response(200, json={"status": "cancelled"})
+
+    make_gateway(handler).cancel_charge("external-1")
+
+
+def test_cancel_charge_rejects_non_cancelled_status():
+    gateway = make_gateway(lambda request: httpx.Response(200, json={"status": "pending"}))
+
+    with pytest.raises(GatewayError):
+        gateway.cancel_charge("external-1")
+
+
+def test_create_gateway_requires_token_for_juntossefaz():
+    settings = Settings(payment_provider="juntossefaz", juntossefaz_token=SecretStr(""))
+
+    with pytest.raises(ValueError):
+        create_gateway(settings)
 
 
 @pytest.mark.parametrize("status_code", [401, 422, 429, 503])
