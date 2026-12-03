@@ -39,6 +39,21 @@ def test_create_charge_sends_contract_and_parses_response():
     assert (charge.external_id, charge.pix_code, charge.status) == ("ext-1", "pix-test", "approved")
 
 
+def test_create_charge_omits_optional_fields_when_none():
+    def handler(request):
+        payload = json.loads(request.content)
+        assert payload == {
+            "amount": 39.9,
+            "currency": "BRL",
+            "method": "pix",
+            "reference": "local-id",
+            "status": "pending",
+        }
+        return httpx.Response(201, json={"id": "ext-1", "status": "pending"})
+
+    make_gateway(handler).create_pix_charge(39.9, "local-id")
+
+
 @pytest.mark.parametrize("status_code", [401, 422, 429, 503])
 def test_provider_errors_are_safe(status_code):
     gateway = make_gateway(lambda request: httpx.Response(status_code, json={"error": "private detail"}))

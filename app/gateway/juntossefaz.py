@@ -37,11 +37,14 @@ class JuntosSeFazGateway:
             "currency": "BRL",
             "method": "pix",
             "reference": reference,
-            "description": description,
-            "name": name,
-            "email": email,
             "status": status,
         }
+        if description is not None:
+            payload["description"] = description
+        if name is not None:
+            payload["name"] = name
+        if email is not None:
+            payload["email"] = email
         response = self._request("POST", "pix", json=payload)
         if response.status_code != 201:
             raise GatewayError(self._message_for_status(response.status_code))
