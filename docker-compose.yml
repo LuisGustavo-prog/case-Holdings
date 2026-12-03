@@ -1,6 +1,7 @@
 services:
   api:
     build: .
+    user: "0:0"
     ports:
       - "8000:8000"
     environment:
@@ -11,7 +12,4 @@ services:
       ALLOW_STATUS_SIMULATION: ${ALLOW_STATUS_SIMULATION:-true}
       DATABASE_URL: ${DATABASE_URL:-sqlite:///./data/payments.db}
     volumes:
-      - payments_data:/app/data
-
-volumes:
-  payments_data:
+      - ./data:/app/data

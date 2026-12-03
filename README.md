@@ -43,7 +43,7 @@ Com Docker instalado, suba a API com:
 docker compose up --build
 ```
 
-O Compose funciona sem `.env` e usa `PAYMENT_PROVIDER=mock`. O serviço `api` é o único container; o arquivo SQLite persiste no volume nomeado `payments_data`.
+O Compose funciona sem `.env` e usa `PAYMENT_PROVIDER=mock`. O serviço `api` é o único container; o arquivo SQLite persiste em `data/payments.db` no workspace, acessível pelo Docker e por uma ferramenta SQLite na IDE. A pasta `data` é ignorada pelo Git.
 
 Para confirmar que o arquivo e a tabela existem:
 
