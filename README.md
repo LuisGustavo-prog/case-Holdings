@@ -98,7 +98,7 @@ Os testes usam SQLite em memória, gateways falsos e `httpx.MockTransport`; não
 ## Uso de inteligência artificial
 
 - **Codex:** usado como assistente de implementação neste repositório, incluindo estrutura, código, testes e documentação.
-- **Claude:** não foi usado durante esta implementação.
+- **Claude:** usado antes da implementação, para interpretar o enunciado, definir as rotas, a arquitetura em camadas e as decisões da integração, e para escrever o prompt entregue ao Codex. Não escreveu o código deste repositório.
 
 Eu revisei o código e executei os testes automatizados descritos acima. Os testes cobrem as regras de domínio, controllers, rotas, banco e o contrato HTTP do cliente do Juntos Se Faz.
 
