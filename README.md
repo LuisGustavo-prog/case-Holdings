@@ -105,7 +105,3 @@ Eu revisei o código e executei os testes automatizados descritos acima. Os test
 ## Limitações da integração
 
 A integração não foi executada contra o staging: não havia token disponível e o acesso depende de credencial paga. O cliente foi validado com testes de contrato locais usando `httpx.MockTransport`, sem chamadas de rede.
-
-## API hospedada
-
-Não há API hospedada.
