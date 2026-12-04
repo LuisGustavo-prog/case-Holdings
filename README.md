@@ -33,6 +33,16 @@ Copy-Item .env.example .env
 uvicorn app.main:app --reload
 ```
 
+No Prompt de Comando (CMD):
+
+```cmd
+py -3.12 -m venv .venv
+call .venv\Scripts\activate.bat
+python -m pip install -r requirements-dev.txt
+copy .env.example .env
+uvicorn app.main:app --reload
+```
+
 Sem um arquivo `.env`, os padrões também selecionam o mock. Ao iniciar, a aplicação cria automaticamente a pasta do arquivo SQLite e as tabelas. O padrão é `data/payments.db`; não é necessário preparar o banco manualmente.
 
 ## Docker Compose
